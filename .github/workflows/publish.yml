@@ -80,6 +80,7 @@ jobs:
         with:
           node-version: 'lts/*'
           cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         run: 'npm ci'
@@ -94,6 +95,11 @@ jobs:
         # A staged version goes live once a maintainer approves it on npmjs.com
         # with 2FA, or runs `npm stage approve <stage-id>`.
         # `npm stage` needs npm 12; RELEASE_MODE lets the prepublishOnly guard pass.
-        run: npx -y npm@12 stage publish --provenance
+        # First release only: an NPM_TOKEN repository secret publishes directly (a new package
+        # cannot have a trusted publisher yet). Delete the secret once the trusted publisher is set.
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then npm publish --provenance --access public
+          else unset NODE_AUTH_TOKEN; npx -y npm@12 stage publish --provenance; fi
         env:
           RELEASE_MODE: 'true'
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
