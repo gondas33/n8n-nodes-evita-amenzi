@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-evita-amenzi",
+  "version": "0.1.0",
+  "description": "n8n node for Romanian vehicle data by plate number: VIN, make, model, engine, and RCA insurance, ITP and rovinieta expiry dates. Evita Amenzi API.",
+  "license": "MIT",
+  "homepage": "https://github.com/gondas33/evita-amenzi-api",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "romania",
+    "license plate",
+    "numar inmatriculare",
+    "vehicle data",
+    "vin",
+    "rca",
+    "itp",
+    "rovinieta"
+  ],
+  "author": {
+    "name": "Evita Amenzi",
+    "email": "office@evita-amenzi.ro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gondas33/n8n-nodes-evita-amenzi.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/EvitaAmenziApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/EvitaAmenzi/EvitaAmenzi.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.2",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
