@@ -17,7 +17,7 @@ Self-hosted from the command line: `npm install n8n-nodes-evita-amenzi` in your 
 
 ## Credentials
 
-1. Create an account at [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=n8n&lang=en). You get the key as soon as you confirm your email (it is also under **Settings** in the portal).
+1. Create an account at [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=n8n&lang=en). The key comes by email (it is also under **Settings** in the portal).
 2. In n8n add an **Evita Amenzi API** credential and paste the key. The credential test is free.
 
 The test plate `B123ABC` is free on every key, also with an empty balance, so you can build the workflow before buying credits.
@@ -42,7 +42,7 @@ Prices (list, VAT not included): EUR 0.15 per successful lookup, EUR 0.80 per do
 
 Nod n8n pentru [API-ul Evita Amenzi](https://evita-amenzi.ro/api-inmatriculare): VIN și date tehnice după numărul de înmatriculare, plus data de expirare RCA (cu asigurătorul), ITP, rovinietă și licența ARR.
 
-Instalare: în n8n, **Settings > Community nodes > Install**, `n8n-nodes-evita-amenzi`. Cheia API o primești pe loc după ce îți faci cont pe [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=n8n). Numărul de test `B123ABC` e gratuit.
+Instalare: în n8n, **Settings > Community nodes > Install**, `n8n-nodes-evita-amenzi`. Cheia API vine pe email după ce îți faci cont pe [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=n8n). Numărul de test `B123ABC` e gratuit.
 
 Exemple de folosire: verifici automat mașinile dintr-un tabel Google Sheets, completezi marca și modelul într-un CRM după număr, sau primești un mesaj când expiră RCA-ul sau ITP-ul unei mașini din flotă.
 
